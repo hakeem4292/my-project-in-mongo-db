@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Loop.in</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+
+        .icon-btn:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Main Content */
+        .signup-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .signup-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signup-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .signup-header h1 {
+            font-size: 32px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .signup-header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .signup-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #e74c3c;
+            background: white;
+            box-shadow: 0 0 20px rgba(231, 76, 60, 0.1);
+        }
+
+        .form-input:focus + .input-icon {
+            color: #e74c3c;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a5a6;
+            font-size: 18px;
+            transition: color 0.3s;
+            pointer-events: none;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #95a5a6;
+            cursor: pointer;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .password-toggle:hover {
+            color: #e74c3c;
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .strength-bar {
+            height: 4px;
+            background: #e9ecef;
+            border-radius: 2px;
+            margin: 5px 0;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak { background: #e74c3c; width: 25%; }
+        .strength-fair { background: #f39c12; width: 50%; }
+        .strength-good { background: #f1c40f; width: 75%; }
+        .strength-strong { background: #27ae60; width: 100%; }
+
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .terms-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #e74c3c;
+            margin-top: 2px;
+        }
+
+        .terms-checkbox label {
+            font-size: 14px;
+            color: #7f8c8d;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .terms-checkbox a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .terms-checkbox a:hover {
+            text-decoration: underline;
+        }
+
+        .signup-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signup-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .signup-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .signup-btn:hover:not(:disabled)::before {
+            left: 100%;
+        }
+
+        .signup-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.3);
+        }
+
+        .signup-btn:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: #95a5a6;
+            font-size: 14px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e9ecef;
+        }
+
+        .divider span {
+            padding: 0 20px;
+        }
+
+        .social-signup {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .social-btn:hover {
+            border-color: #e74c3c;
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+
+        .google-btn {
+            color: #4285f4;
+        }
+
+        .facebook-btn {
+            color: #1877f2;
+        }
+
+        .signin-link {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+        }
+
+        .signin-link a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .signin-link a:hover {
+            opacity: 0.8;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #c62828;
+            margin-bottom: 20px;
+        }
+
+        .success-message {
+            background: #e8f5e8;
+            color: #2e7d32;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        .form-validation {
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .validation-error {
+            color: #e74c3c;
+        }
+
+        .validation-success {
+            color: #27ae60;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .signup-container {
+                padding: 20px 15px;
+            }
+            
+            .signup-card {
+                padding: 30px 25px;
+            }
+            
+            .signup-header h1 {
+                font-size: 28px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .social-signup {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .signup-card {
+                padding: 25px 20px;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="/home" class="logo">Loop.in</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="/main">Home</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/profile">Profile</a></li>
+                    <li><a href="/signin">Sign In</a></li>
+                    <li><a href="/signup" style="opacity: 0.8;">Sign Up</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <a href="/search" class="icon-btn">🔍</a>
+                <a href="/cart" class="icon-btn">🛒</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="signup-container">
+        <div class="signup-card">
+            <div class="signup-header">
+                <h1>Create Account</h1>
+                <p>Join Loop.in and start shopping today</p>
+            </div>
+
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+
+            <form class="signup-form" id="signupForm" action="/register"  method="post" >
+
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="name" class="form-input" placeholder="Enter  Name" required>
+                        <span class="input-icon">👤</span>
+                        <div class="form-validation" id="firstNameValidation"></div>
+                    </div>
+
+                 
+                <div class="form-group full-width">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+                    <span class="input-icon">📧</span>
+                    <div class="form-validation" id="emailValidation"></div>
+                </div>
+
+              
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="Enter phone number" required>
+                        <span class="input-icon">📱</span>
+                        <div class="form-validation" id="phoneValidation"></div>
+                    </div>
+
+                  
+           
+
+                <div class="form-group full-width">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Create a strong password" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('password')">👁️</button>
+                    <div class="password-strength">
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthBar"></div>
+                        </div>
+                        <span id="strengthText">Password strength: Weak</span>
+                    </div>
+                    <div class="form-validation" id="passwordValidation"></div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="Confirm your password" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">👁️</button>
+                    <div class="form-validation" id="confirmPasswordValidation"></div>
+                </div>
+
+                <div class="terms-checkbox">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">
+                        I agree to the <a href="/terms" target="_blank">Terms of Service</a> and 
+                        <a href="/privacy" target="_blank">Privacy Policy</a>. I also agree to receive marketing communications from Loop.in.
+                    </label>
+                </div>
+
+                <button type="submit" class="signup-btn" id="signupBtn" >Create Account</button>
+                
+
+            </form>
+                    hakeem@123
+            
+
+            <div class="signin-link">
+                Already have an account? <a href="/signin">Sign in here</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Form validation and handling
+     //   document.getElementById('signupForm').addEventListener('submit', handleSignUp);
+
+        // Real-time validation
+        document.getElementById('email').addEventListener('blur', validateEmail);
+        document.getElementById('phone').addEventListener('blur', validatePhone);
+        document.getElementById('password').addEventListener('input', validatePassword);
+        document.getElementById('confirmPassword').addEventListener('blur', validateConfirmPassword);
+        document.getElementById('firstName').addEventListener('blur', validateName);
+        document.getElementById('lastName').addEventListener('blur', validateName);
+
+       
+        function validateAllFields() {
+            const fields = ['firstName', 'lastName', 'email', 'phone', 'password', 'confirmPassword'];
+            let isValid = true;
+            
+            fields.forEach(field => {
+                const element = document.getElementById(field);
+                if (!element.value.trim()) {
+                    showValidation(field, 'This field is required', 'error');
+                    isValid = false;
+                }
+            });
+            
+            // Additional validations
+            if (!validateEmail()) isValid = false;
+            if (!validatePhone()) isValid = false;
+            if (!validatePassword()) isValid = false;
+            if (!validateConfirmPassword()) isValid = false;
+            
+            return isValid;
+        }
+
+        function validateEmail() {
+            const email = document.getElementById('email').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!email) {
+                showValidation('email', 'Email is required', 'error');
+                return false;
+            } else if (!emailRegex.test(email)) {
+                showValidation('email', 'Please enter a valid email address', 'error');
+                return false;
+            } else {
+                showValidation('email', 'Email looks good!', 'success');
+                return true;
+            }
+        }
+
+        function validatePhone() {
+            const phone = document.getElementById('phone').value;
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            
+            if (!phone) {
+                showValidation('phone', 'Phone number is required', 'error');
+                return false;
+            } else if (!phoneRegex.test(phone.replace(/\s/g, ''))) {
+                showValidation('phone', 'Please enter a valid phone number', 'error');
+                return false;
+            } else {
+                showValidation('phone', 'Phone number looks good!', 'success');
+                return true;
+            }
+        }
+
+        function validatePassword() {
+            const password = document.getElementById('password').value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+            
+            let strength = 0;
+            let feedback = [];
+            
+            if (password.length >= 8) strength += 1;
+            else feedback.push('at least 8 characters');
+            
+            if (/[a-z]/.test(password)) strength += 1;
+            else feedback.push('lowercase letters');
+            
+            if (/[A-Z]/.test(password)) strength += 1;
+            else feedback.push('uppercase letters');
+            
+            if (/[0-9]/.test(password)) strength += 1;
+            else feedback.push('numbers');
+            
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            else feedback.push('special characters');
+            
+            // Update strength bar
+            strengthBar.className = 'strength-fill';
+            if (strength >= 4) {
+                strengthBar.classList.add('strength-strong');
+                strengthText.textContent = 'Password strength: Strong';
+                showValidation('password', 'Strong password!', 'success');
+                return true;
+            } else if (strength >= 3) {
+                strengthBar.classList.add('strength-good');
+                strengthText.textContent = 'Password strength: Good';
+                showValidation('password', 'Good password, consider adding: ' + feedback.slice(0, 2).join(', '), 'error');
+                return false;
+            } else if (strength >= 2) {
+                strengthBar.classList.add('strength-fair');
+                strengthText.textContent = 'Password strength: Fair';
+                showValidation('password', 'Password needs: ' + feedback.slice(0, 3).join(', '), 'error');
+                return false;
+            } else {
+                strengthBar.classList.add('strength-weak');
+                strengthText.textContent = 'Password strength: Weak';
+                showValidation('password', 'Password needs: ' + feedback.join(', '), 'error');
+                return false;
+            }
+        }
+
+        function validateConfirmPassword() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!confirmPassword) {
+                showValidation('confirmPassword', 'Please confirm your password', 'error');
+                return false;
+            } else if (password !== confirmPassword) {
+                showValidation('confirmPassword', 'Passwords do not match', 'error');
+                return false;
+            } else {
+                showValidation('confirmPassword', 'Passwords match!', 'success');
+                return true;
+            }
+        }
+
+        function validateName(e) {
+            const value = e.target.value;
+            const fieldId = e.target.id;
+            
+            if (!value.trim()) {
+                showValidation(fieldId, 'This field is required', 'error');
+                return false;
+            } else if (value.length < 1) {
+                showValidation(fieldId, 'Name must be at least 2 characters', 'error');
+                return false;
+            } else {
+                showValidation(fieldId, 'Looks good!', 'success');
+                return true;
+            }
+        }
+
+        function showValidation(fieldId, message, type) {
+            const validationElement = document.getElementById(fieldId + 'Validation');
+            validationElement.textContent = message;
+            validationElement.className = `form-validation validation-${type}`;
+            validationElement.style.display = 'block';
+        }
+
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const toggleBtn = passwordInput.nextElementSibling;
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+
+        function signUpWithGoogle() {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.textContent = 'Google Sign-Up would be implemented here';
+            successMsg.style.display = 'block';
+            
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        function signUpWithFacebook() {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.textContent = 'Facebook Sign-Up would be implemented here';
+            successMsg.style.display = 'block';
+            
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        // Add interactive effects
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Set max date for date of birth (18 years ago)
+        const today = new Date();
+        const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        document.getElementById('dateOfBirth').max = maxDate.toISOString().split('T')[0];
+    </script>
+</body>
+</html>
