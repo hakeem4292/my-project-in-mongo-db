@@ -1,12 +1,4 @@
 
-// const express = require('express')
-// const hbs = require('hbs')
-// const session = require('express-session')
-// const cookie = require('cookie-parser')
-// const bcrypt = require('bcrypt')
-// const { createConnection } = require('mysql2')
-// const multer = require('multer')
-// let path = require('path')
 import express from 'express'
 import hbs from 'hbs'
 import session from 'express-session'
