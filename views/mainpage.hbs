@@ -909,6 +909,7 @@
                 height: 500px;
             }
         }
+        
     </style>
 </head>
 
@@ -922,11 +923,11 @@
                     <li><a href="/main">Home</a></li>
                     <li><a href="/contact">Contact</a></li>
                     <li><a href="/about">About Us</a></li>
-                    {{!-- {{#if userLogin}}
-                    <li><a href="/profile">{{userLogin.name}}</a></li>
-                    {{else}} --}}
-                    <li><a href="/signin">Sign in</a></li>
-                    {{!-- {{/if}} --}}
+                       {{#if userLogin}}
+                        <li><a href="/profile">Welcome, {{userLogin.name}}</a></li>
+                    {{else}}
+                        <li><a href="/signin">Sign In</a></li>
+                    {{/if}}
                     {{#if isAdmin}}
                     <li><a href="/Adminprofile">Admin Profile</a></li>
                     {{/if}}
@@ -962,15 +963,16 @@
                     <div class="product-price-tag">₹3290.00</div>
                     <h2>Sony WH-CH720N</h2>
                     <h3>Wireless Noise Canceling Headphones</h3>
-                    <p>Experience premium sound quality with advanced noise canceling technology. Perfect for music
-                        lovers who demand the best audio experience.</p>
+                    <p>Experience premium sound quality with advanced noise canceling technology.</p>
                     <ul class="product-features-list">
                         <li>Active Noise Cancellation</li>
                         <li>35-hour battery life</li>
-                        <li>Quick charge: 3 minutes = 1 hour playback</li>
                         <li>Multipoint Bluetooth connection</li>
                     </ul>
-                    <button class="product-cta-button">Shop Now</button>
+                    <div class="bottom" style="display: flex; align-items: center; padding-left: 75px; ">
+                   <a href="/product" class="product-cta-button" style="text-decoration: none;">Shop Now</a>
+                   </div>
+
                 </div>
             </div>
 
@@ -981,17 +983,21 @@
                 </div>
                 <div class="product-slide-content">
                     <div class="product-price-tag">₹599.99</div>
-                    <h2>Rainbow Unicorn Light</h2>
+                    <h2>Rainbow Unicorn </h2>
                     <h3> Premium For Room Decoration</h3>
-                    <p> This adorable Rainbow Unicorn Night Light is the perfect companion for kids’ rooms, gift
-                        hampers, or just adding a dreamy vibe to your desk.</p>
+                    <p> This adorable Rainbow Unicorn Night Light is the perfect companion for kids’.</p>
                     <ul class="product-features-list">
                         <li>World-class Product</li>
                         <li>12-hour battery life</li>
                         <li>Premium materials </li>
-                        <li>Changeble Light</li>
+                     
                     </ul>
+                          <div class="bottom" style="display: flex; align-items: center; padding-left: 75px; ">
+                     <a href="/product" style="text-decoration: none;">
                     <button class="product-cta-button">Discover More</button>
+
+                    </a>
+                    </div>
                 </div>
             </div>
 
@@ -1011,7 +1017,11 @@
                             <li>premium leather</li>
                             <li>Rare one in the industry</li>
                     </ul>
+                        <a href="/product" style="text-decoration: none;">
                     <button class="product-cta-button">Learn More</button>
+                    </a>
+           
+                  
                 </div>
             </div>
         </div>

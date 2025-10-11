@@ -140,6 +140,13 @@ let loginUser = req.session.find
 
 })
 
+app.get('/product',async (req, res) => {
+  let loginUser = req.session.find
+  let data= await adminadd.find()
+  res.render('product',{product:data,userLogin: loginUser})
+
+})
+
 app.get('/signin', async (req, res) => {
   res.render('signin')
 })
@@ -224,14 +231,62 @@ app.get('/about',async(req,res)=>{
   res.render('about')
 })
 
-app.get('/cart',async(req,res)=>{
-  let user=req.session.find.name
-  let data= await cart.find({cartowner:user})
+app.get('/cart', async (req, res) => {
+  // Check if user is logged in
+  if (!req.session.find || !req.session.find.name) {
+    return res.redirect('/signin'); // Redirect to login if not authenticated
+  }
+  
+  let user = req.session.find.name;
+  let data = await cart.find({ cartowner: user });
   console.log(data);
   
-  res.render('cart',{cart:data})
-})
+  // Calculate totals
+  let total = 0;
+  let totalafter_discount = 0;
+  
+  if (data.length > 0) {
+    total = data.reduce((sum, item) => sum + parseFloat(item.price || 0), 0);
+    totalafter_discount = Math.max(total - 200, 0); // Apply discount
+  }
+  
+  res.render('cart', { 
+    cart: data, 
+    total: total.toFixed(2), 
+    totalafter_discount: totalafter_discount.toFixed(2)
+  });
+});
 
+// Remove item from cart route - using existing schema
+app.delete('/cart/remove/:id', async (req, res) => {
+  // Check if user is logged in
+  if (!req.session.find || !req.session.find.name) {
+    return res.status(401).json({ success: false, message: 'Please login first' });
+  }
+  
+  const cartItemId = req.params.id;
+  const user = req.session.find.name;
+  
+  console.log("Removing cart item:", cartItemId, "for user:", user);
+  
+  try {
+    const result = await cart.deleteOne({
+      cartowner: user,
+      _id: new mongoose.Types.ObjectId(cartItemId)
+    });
+    
+    console.log("Delete result:", result);
+    
+    if (result.deletedCount === 1) {
+      res.json({ success: true, message: 'Item removed from cart' });
+    } else {
+      res.status(404).json({ success: false, message: 'Item not found in cart' });
+    }
+  } catch (error) {
+    console.log('Remove error:', error);
+    res.status(500).json({ success: false, message: 'Internal server error' });
+  }
+});
 
 app.post('/cart/:id',async(req,res)=>{
   const id=req.params;
@@ -286,6 +341,7 @@ console.log("name:",name);
 
 
 
+
 app.listen(5000, () => {
   console.log('the server is running on 5000 portal')
 })
@@ -293,25 +349,3 @@ app.listen(5000, () => {
 
 
 
-
-
-//const categories = [
-//             { name: '99Shop', icon: '🏷️', special: true },
-//             { name: 'Watches', icon: '⌚' },
-//             { name: 'Accs', icon: '🎧' },
-//             { name: 'Speakers', icon: '🔊' },
-//             { name: 'Wallet', icon: '👛' },
-//             { name: 'Fashion', icon: '👕' },
-//             { name: 'Wearables', icon: '⌚' },
-
-
-
-
-
-
-// let itemss=await productdata.create({Name:"coke",quentity:"250",price:"50",MOQ:"100pc"})
-// console.log(itemss);---------------------------create
-//  let pic =await productdata.find({Name:"pepsi"})
-// console.log(pic)------------------------------find
-//  let pic =await productdata.updateMany({MOQ:"150pc"},({price:"80",Name:"pepsii"}))
-// console.log(pic)------------------------------update

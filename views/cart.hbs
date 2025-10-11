@@ -676,7 +676,6 @@
         }
     </style>
 </head>
-
 <body>
     <!-- Header -->
     <header class="header">
@@ -692,9 +691,9 @@
             </nav>
             <div class="nav-icons">
                 <a href="/Search" class="icon-btn">🔍</a>
-                <a href="/Cart" class="icon-btn">
+                <a href="/cart" class="icon-btn">
                     🛒
-                    <span class="cart-badge" id="cartBadge">3</span>
+                    <span class="cart-badge" id="cartBadge">{{cart.length}}</span>
                 </a>
             </div>
         </div>
@@ -712,54 +711,50 @@
             <h1>Shopping Cart</h1>
         </div>
 
+        {{#if cart.length}}
         <!-- Cart Content -->
         <div class="cart-content" id="cartContent">
             <!-- Cart Items -->
             <div class="cart-items">
                 <div class="cart-header">
-                    <h2>Your Items</h2>
+                    <h2>Your Items ({{cart.length}})</h2>
                     <button class="clear-cart" onclick="clearCart()">Clear Cart</button>
                 </div>
 
                 <div class="cart-items-list" id="cartItemsList">
-                    <!-- Cart Item 1 -->
                     {{#each cart}}
-                    <div class="cart-item" data-id="1">
-                        <div class="item-image"><img src="/images/{{image}}" alt="no image" srcset=""  class="item-image"></div>
+                    <div class="cart-item" data-id="{{this._id}}">
+                        <div class="item-image">
+                            <img src="/images/{{this.image}}" alt="{{this.name}}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 10px;">
+                        </div>
                         <div class="item-details">
-                            <div class="item-name">{{name}}</div>
-                            <div class="item-variant">Color: {{color}}</div>
-                            <div class="item-price">
-                               {{price}}
-                                <span class="original-price">{{price}}</span>
-                            </div>
+                            <div class="item-name">{{this.name}}</div>
+                            {{#if this.color}}
+                            <div class="item-variant">Color: {{this.color}}</div>
+                            {{/if}}
+                            <div class="item-price">${{this.price}}</div>
+                            {{#if this.description}}
+                            <div class="item-description">{{this.description}}</div>
+                            {{/if}}
                         </div>
-                        <div class="quantity-controls">
-                            <div class="quantity-wrapper">
-                                {{!-- <button class="quantity-btn" onclick="updateQuantity(1, -1)">-</button> --}}
-                                <input type="number" class="quantity-input" value="1" min="1"
-                                    onchange="setQuantity(1, this.value)">
-                                {{!-- <button class="quantity-btn" onclick="//updateQuantity(1, 1)">+</button> --}}
-                            </div>
-                        </div>
-                        <button class="remove-item" onclick="removeItem(1)">×</button>
+                        <button class="remove-item" onclick="removeItem('{{this._id}}')">×</button>
                     </div>
                     {{/each}}
-
-                  
-                  
+                </div>
+            </div>
+            
             <!-- Cart Summary -->
             <div class="cart-summary">
                 <h3 class="summary-header">Order Summary</h3>
 
                 <div class="summary-row">
                     <span class="summary-label">Subtotal</span>
-                    <span class="summary-value" id="subtotal">₹{{total}}</span>
+                    <span class="summary-value" id="subtotal">${{total}}</span>
                 </div>
 
                 <div class="summary-row">
                     <span class="summary-label">Discount</span>
-                    <span class="summary-value discount-value" id="discount">-₹200</span>
+                    <span class="summary-value discount-value" id="discount">-$200</span>
                 </div>
 
                 <div class="summary-row">
@@ -767,22 +762,9 @@
                     <span class="summary-value shipping-value">FREE</span>
                 </div>
 
-                {{!-- <div class="summary-row">
-                    <span class="summary-label">Tax (GST)</span>
-                    <span class="summary-value" id="tax">₹1,139</span>//....................GST sectionnnnnnnnn
-                </div> --}}
-
-                {{!-- <div class="promo-section">
-                    <div class="promo-input-group">
-                        <input type="text" class="promo-input" placeholder="Enter promo code" id="promoInput">
-                        <button class="apply-promo" onclick="applyPromo()">Apply</button>//..................................promocode seccionnnnnnnnnnnn
-                    </div>
-                    <div class="success-message" id="promoMessage"></div>
-                </div> --}}
-
                 <div class="summary-row total">
                     <span class="summary-label">Total</span>
-                    <span class="summary-value" id="total">₹{{totalafter_discount}}</span>
+                    <span class="summary-value" id="total">${{totalafter_discount}}</span>
                 </div>
 
                 <button class="checkout-btn" onclick="proceedToCheckout()">
@@ -795,14 +777,15 @@
                 </div>
             </div>
         </div>
-
-        <!-- Empty Cart (hidden by default) -->
-        <div class="empty-cart" id="emptyCart" style="display: none;">
+        {{else}}
+        <!-- Empty Cart -->
+        <div class="empty-cart" id="emptyCart">
             <div class="empty-cart-icon">🛒</div>
             <h2>Your cart is empty</h2>
             <p>Looks like you haven't added any items to your cart yet.<br>Start shopping to fill it up!</p>
             <a href="/main" class="continue-shopping">Continue Shopping</a>
         </div>
+        {{/if}}
 
         <!-- Recommended Products -->
         <div class="recommended-section">
@@ -813,132 +796,125 @@
                 <div class="recommended-item" onclick="addRecommendedItem('Wireless Mouse', 1299)">
                     <div class="recommended-image">🖱️</div>
                     <div class="recommended-name">Wireless Mouse</div>
-                    <div class="recommended-price">₹1,299</div>
+                    <div class="recommended-price">$1,299</div>
                 </div>
                 <div class="recommended-item" onclick="addRecommendedItem('Phone Case', 599)">
                     <div class="recommended-image">📱</div>
                     <div class="recommended-name">Phone Case</div>
-                    <div class="recommended-price">₹599</div>
+                    <div class="recommended-price">$599</div>
                 </div>
                 <div class="recommended-item" onclick="addRecommendedItem('USB Cable', 299)">
                     <div class="recommended-image">🔌</div>
                     <div class="recommended-name">USB Cable</div>
-                    <div class="recommended-price">₹299</div>
+                    <div class="recommended-price">$299</div>
                 </div>
                 <div class="recommended-item" onclick="addRecommendedItem('Power Bank', 1999)">
                     <div class="recommended-image">🔋</div>
                     <div class="recommended-name">Power Bank</div>
-                    <div class="recommended-price">₹1,999</div>
+                    <div class="recommended-price">$1,999</div>
                 </div>
             </div>
         </div>
     </main>
 
     <script>
-        // Cart data structure
-  
-
-        // Update quantity
-        function updateQuantity(itemId, change) {
-            const item = cartItems.find(item => item.id === itemId);
-            if (item) {
-                const newQuantity = item.quantity + change;
-                if (newQuantity >= 1) {
-                    item.quantity = newQuantity;
-                    updateDisplay();
-                }
-            }
-        }
-
-        // Set specific quantity
-        function setQuantity(itemId, quantity) {
-            const item = cartItems.find(item => item.id === itemId);
-            if (item && quantity >= 1) {
-                item.quantity = parseInt(quantity);
-                updateDisplay();
-            }
-        }
-
         // Remove item from cart
-        function removeItem(itemId) {
+        async function removeItem(itemId) {
             if (confirm('Are you sure you want to remove this item from your cart?')) {
-                cartItems = cartItems.filter(item => item.id !== itemId);
+                try {
+                    // Add removal animation
+                    const itemElement = document.querySelector(`.cart-item[data-id="${itemId}"]`);
+                    if (itemElement) {
+                        itemElement.style.animation = 'fadeOut 0.3s ease forwards';
+                    }
 
-                // Add removal animation
-                const itemElement = document.querySelector(`[data-id="${itemId}"]`);
-                if (itemElement) {
-                    itemElement.style.animation = 'fadeOut 0.3s ease forwards';
-                    setTimeout(() => {
-                        updateDisplay();
-                    }, 300);
+                    const response = await fetch(`/cart/remove/${itemId}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        // Remove the item from DOM after animation
+                        setTimeout(() => {
+                            if (itemElement) {
+                                itemElement.remove();
+                            }
+                            // Reload the page to update totals and cart count
+                            location.reload();
+                        }, 300);
+                    } else {
+                        alert('Error removing item: ' + result.message);
+                        // Reset animation if error
+                        if (itemElement) {
+                            itemElement.style.animation = '';
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Error removing item from cart');
                 }
             }
         }
 
         // Clear entire cart
-        function clearCart() {
+        async function clearCart() {
             if (confirm('Are you sure you want to clear your entire cart?')) {
-                cartItems = [];
-                updateDisplay();
+                try {
+                    // Get all cart items
+                    const cartItems = document.querySelectorAll('.cart-item');
+                    
+                    // Animate removal of all items
+                    cartItems.forEach(item => {
+                        item.style.animation = 'fadeOut 0.3s ease forwards';
+                    });
+
+                    // Delete each item from the database
+                    const deletePromises = Array.from(cartItems).map(async (item) => {
+                        const itemId = item.getAttribute('data-id');
+                        const response = await fetch(`/cart/remove/${itemId}`, {
+                            method: 'DELETE',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            }
+                        });
+                        return response.json();
+                    });
+
+                    await Promise.all(deletePromises);
+                    
+                    // Reload page after animation
+                    setTimeout(() => {
+                        location.reload();
+                    }, 500);
+                    
+                } catch (error) {
+                    console.error('Error clearing cart:', error);
+                    alert('Error clearing cart');
+                }
             }
         }
-        function updateDisplay() {
-            const itemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
-            const subtotal = cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
-            const discount = Math.min(subtotal * 0.1, 500); // 10% discount, max ₹500
-            const tax = Math.round(subtotal * 0.18); // 18% GST
-            const total = subtotal - discount + tax;
 
-            // Update cart badge and item count
-            document.getElementById('cartBadge').textContent = itemCount;
-            document.getElementById('itemCount').textContent = itemCount;
-
-            // Update price values
-            document.getElementById('subtotal').textContent = `₹${subtotal.toLocaleString()}`;
-            document.getElementById('discount').textContent = `-₹${discount.toLocaleString()}`;
-            document.getElementById('tax').textContent = `₹${tax.toLocaleString()}`;
-            document.getElementById('total').textContent = `₹${total.toLocaleString()}`;
-
-            // Update cart items list
-            const cartItemsList = document.getElementById('cartItemsList');
-            cartItemsList.innerHTML = '';
-
-            if (cartItems.length === 0) {
-                document.getElementById('cartContent').style.display = 'none';
-                document.getElementById('emptyCart').style.display = 'block';
-                return;
-            } else {
-                document.getElementById('cartContent').style.display = 'flex';
-                document.getElementById('emptyCart').style.display = 'none';
-            }
-
-            cartItems.forEach(item => {
-                const itemHTML = `
-        <div class="cart-item" data-id="${item.id}">
-            <div class="item-image">${item.icon}</div>
-            <div class="item-details">
-                <div class="item-name">${item.name}</div>
-                <div class="item-variant">${item.variant}</div>
-                <div class="item-price">
-                    ₹${item.price.toLocaleString()}
-                    <span class="original-price">₹${item.originalPrice.toLocaleString()}</span>
-                </div>
-            </div>
-            <div class="quantity-controls">
-                <div class="quantity-wrapper">
-                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
-                    <input type="number" class="quantity-input" value="${item.quantity}" min="1" onchange="setQuantity(${item.id}, this.value)">
-                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
-                </div>
-            </div>
-            <button class="remove-item" onclick="removeItem(${item.id})">×</button>
-        </div>       `;
-                cartItemsList.insertAdjacentHTML('beforeend', itemHTML);
-            });
+        // Proceed to checkout
+        function proceedToCheckout() {
+            alert('Proceeding to checkout...');
+            // Add your checkout logic here
         }
 
+        // Add recommended item (placeholder function)
+        function addRecommendedItem(name, price) {
+            alert(`Added ${name} to cart!`);
+            // You can implement this to actually add items to cart
+        }
 
+        // Update cart badge
+        function updateCartBadge() {
+            const cartCount = document.querySelectorAll('.cart-item').length;
+            document.getElementById('cartBadge').textContent = cartCount;
+        }
     </script>
 </body>
-
 </html>
